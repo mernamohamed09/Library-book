@@ -13,10 +13,11 @@ const bookSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
-  addedAt: {
-    type: Date,
-    default: Date.now(),
-  },
-});
+ 
+  },{timestamps: true
 
-module.exports = mongoose.model("Book", bookSchema);
+  });
+
+  const booK = mongoose.model("Book", bookSchema);
+
+  module.exports = booK;

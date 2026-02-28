@@ -2,13 +2,13 @@ const Book = require("../models/Book");
 
 const reserveBooks = async (req, res) => {
   const { bookIds } = req.body;
-
-  const reservedCount = 0;
-
-  bookIds.forEach(async (id) => {
-    await Book.findByIdAndUpdate(id, { isAvailable: false });
-    reservedCount++;
-  });
+ // let not const 
+  let reservedCount = 0;
+// forEach doesnot work with async 
+  for(const id of bookIds){
+      const book = await Book.findByIdAndUpdate(id, { isAvailable: false });
+    if(book) reservedCount++;
+}
 
   res
     .status(200)
@@ -17,8 +17,8 @@ const reserveBooks = async (req, res) => {
 
 const deleteBook = async (req, res) => {
   const { id } = req.params;
-
-  const deletedBook = await Book.findByIdAndRemove(id);
+  // findByIdAndRemove id deprecated method 
+  const deletedBook = await Book.findByIdAndDelete(id);
 
   if (!deletedBook) return res.status(404).json({ msg: "Book not found" });
   res.status(200).json({ msg: "Book deleted" });
